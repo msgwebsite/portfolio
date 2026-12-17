@@ -29,9 +29,6 @@ byId('theme').onclick=()=>{
   applyMode(savedMode);
   try {localStorage.setItem('mg-theme',savedMode);} catch {}
 };
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',event=>{
-  if (!savedMode) applyMode(event.matches?'dark':'light');
-});
 
 const menu=byId('menu'), sitemap=byId('sitemap');
 function toggleMenu(open){
