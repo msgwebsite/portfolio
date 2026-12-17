@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Credits — Maitreya Sameer Ganu</title>
+  <link rel="icon" href="mg-mark.svg">
+  <script>
+    let theme;
+    try { theme = localStorage.getItem('mg-theme'); } catch {}
+    document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .wrap {max-width:780px}
+    h1 {margin:32px 0}
+    h2 {margin:34px 0 12px;font-size:25px}
+    p+p {margin-top:14px}
+    a {color:var(--link)}
+  </style>
+</head>
+<body>
+<main class="wrap inner">
+  <a href="index.html">← Maitreya Ganu</a>
+  <h1>Credits</h1>
+  <h2>Campus photographs</h2>
+  <p><a href="https://commons.wikimedia.org/wiki/File:IISER_TVM_aerial_view.jpg">IISER TVM aerial view</a> by IISER TVM, via Wikimedia Commons. The photograph and any display crops are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  <p><a href="https://spcollegepune.ac.in/images/second--1--cropped-1784809980521.jpg">Main building and grounds</a> from <a href="https://spcollegepune.ac.in/">Sir Parashurambhau College, Pune</a>.</p>
+  <p><a href="https://sevasadanschool.in/branding-assets/images/about/who-we-are-building.jpg">School courtyard</a> from <a href="https://sevasadanschool.in/about/english-medium-school">Sevasadan English Medium School, Pune</a>.</p>
+  <h2>Photographs and logos</h2>
+  <p>Portrait and ResCon photographs from Maitreya Ganu. The emblems of <a href="https://www.iisertvm.ac.in/pages/iiser_logo">IISER Thiruvananthapuram</a>, <a href="https://spcollegepune.ac.in/assets/images/logo.png">SP College</a>, <a href="https://sevasadanschool.in/branding-assets/logos/newlogo.png">Sevasadan</a>, and the campus organizations belong to their respective owners.</p>
+  <h2>Illustrations and typography</h2>
+  <p>The original project illustrations depict research concepts. The study reports contain the experimental data and results.</p>
+  <p>Google Sans Flex by the Google Sans Flex Project Authors is distributed under the <a href="mg-fonts-OFL.txt">SIL Open Font License 1.1</a>. GitHub and LinkedIn marks belong to their respective owners.</p>
+</main>
+</body>
+</html>

@@ -1,956 +1,399 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The academic portfolio of Maitreya Sameer Ganu: research, education, achievements, poster presentations, projects, and technical write-ups.">
-    <title>Maitreya Sameer Ganu</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <style>
-        :root {
-            --header-blue: #57b9ff;
-            --bg: #edecea;
-            --card-bg: #ffffff;
-            --border: #e2e1db;
-            --border-strong: #d3d9e4;
-            --text: #1b1b1b;
-            --text-soft: #3f3f3f;
-            --text-muted: #6a6a6a;
-            --link: #2c5da8;
-            --accent: #33578a;
-            --accent-dark: #274468;
-            --tag-bg: #eef1f7;
-            --tag-text: #3a557e;
-        }
-
-        *, *::before, *::after { box-sizing: border-box; }
-        * { margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            font-size: 18px;
-            -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
-        }
-        a {
-            color: var(--link);
-            text-decoration: underline;
-            text-underline-offset: 2px;
-            transition: opacity .2s ease, color .2s ease;
-        }
-        a:hover { opacity: .75; }
-        button, input { font: inherit; }
-        button { cursor: pointer; }
-        img { max-width: 100%; }
-
-        /* ================= HEADER / NAVIGATION ================= */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--header-blue);
-            box-shadow: 0 1px 0 rgba(0, 0, 0, .04);
-        }
-        .header-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 1.45rem 1.8rem;
-            display: flex;
-            align-items: center;
-            gap: 1.45rem;
-        }
-        .logo {
-            flex-shrink: 0;
-            white-space: nowrap;
-            font-size: 1.65rem;
-            font-weight: 600;
-            color: #fff;
-            text-decoration: underline;
-            text-underline-offset: 5px;
-        }
-        .logo:hover { opacity: 1; }
-        .header-social {
-            display: flex;
-            gap: 1.1rem;
-            align-items: center;
-            margin-left: auto;
-        }
-        .header-social a,
-        .header-search-button {
-            color: #fff;
-            font-size: 1.19rem;
-            text-decoration: none;
-        }
-        .header-search { position: relative; display: flex; align-items: center; }
-        .header-search-button { background: none; border: 0; padding: 0; }
-        .header-search-button:hover { opacity: .7; }
-        .search-box {
-            position: absolute;
-            top: 2.2rem;
-            right: 0;
-            width: 300px;
-            max-width: calc(100vw - 3rem);
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
-            padding: .65rem;
-            display: none;
-            z-index: 200;
-        }
-        .search-box.active { display: block; }
-        .search-input {
-            width: 100%;
-            padding: .55rem .7rem;
-            border: 1px solid var(--border-strong);
-            border-radius: 5px;
-            outline: none;
-            font-size: .95rem;
-            color: var(--text);
-        }
-        .search-input:focus { border-color: var(--accent); }
-        .search-results { margin-top: .5rem; max-height: 300px; overflow-y: auto; }
-        .search-result {
-            display: block;
-            width: 100%;
-            padding: .55rem .6rem;
-            border: 0;
-            text-align: left;
-            background: transparent;
-            border-radius: 5px;
-            color: var(--text-soft);
-            font-size: .91rem;
-        }
-        .search-result:hover, .search-result:focus-visible { background: #eef3fa; }
-        .search-no-results { padding: .55rem .6rem; color: var(--text-muted); font-size: .91rem; }
-        .hamburger {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 6px;
-            padding: 8px;
-            flex-shrink: 0;
-            background: none;
-            border: 0;
-            color: #fff;
-        }
-        .hamburger:hover { opacity: .78; }
-        .hamburger:focus-visible, .header-search-button:focus-visible {
-            outline: 2px solid #fff;
-            outline-offset: 4px;
-            border-radius: 3px;
-        }
-        .hamburger span { display: block; height: 2px; width: 26px; background: #fff; transition: transform .25s, opacity .25s; }
-        .hamburger.active span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-        .hamburger.active span:nth-child(2) { opacity: 0; }
-        .hamburger.active span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
-        .mobile-nav {
-            display: none;
-            position: absolute;
-            top: 100%;
-            right: max(1.25rem, calc((100vw - 1400px) / 2 + 1.8rem));
-            width: min(340px, calc(100vw - 2.5rem));
-            flex-direction: column;
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 0 0 8px 8px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, .13);
-            padding: .5rem 0;
-            max-height: calc(100vh - 90px);
-            overflow-y: auto;
-            z-index: 220;
-        }
-        .mobile-nav.active { display: flex; }
-        .mobile-nav a {
-            color: var(--text);
-            font-size: 1.05rem;
-            text-decoration: none;
-            padding: .75rem 2.2rem;
-            border-bottom: 1px solid #f2f2f0;
-        }
-        .mobile-nav a:last-child { border-bottom: 0; }
-        .mobile-nav a.active { font-weight: 600; background: #f4f8fc; }
-
-        /* ================= COMMON CONTENT ================= */
-        main {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 3.5rem 2.2rem 2rem;
-            min-height: calc(100vh - 320px);
-        }
-        section { display: none; }
-        section.active { display: block; animation: fade-in .35s ease; }
-        @keyframes fade-in {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        section h2 {
-            font-size: 2.1rem;
-            font-weight: 600;
-            margin-bottom: 1.8rem;
-            letter-spacing: -.01em;
-        }
-        section > p { max-width: 820px; margin-bottom: 1.3rem; color: var(--text-soft); }
-        section [id] { scroll-margin-top: 110px; }
-        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; margin-top: .5rem; }
-        .card {
-            display: flex;
-            flex-direction: column;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.6rem 1.7rem;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
-            transition: box-shadow .25s, transform .25s;
-        }
-        .card:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, .08); transform: translateY(-2px); }
-        .card h3 { font-size: 1.22rem; font-weight: 600; line-height: 1.35; margin-bottom: .35rem; }
-        .card-subtitle { font-size: .92rem; color: var(--text-muted); margin-bottom: .9rem; font-style: italic; }
-        .card-details { font-size: .98rem; line-height: 1.65; color: var(--text-soft); margin-bottom: .35rem; }
-        .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 .4rem; }
-        .tag {
-            font-size: .76rem;
-            background: var(--tag-bg);
-            color: var(--tag-text);
-            padding: .24rem .62rem;
-            border-radius: 100px;
-            letter-spacing: .2px;
-            white-space: nowrap;
-        }
-        .card-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.1rem; }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: .45rem;
-            padding: .5rem .95rem;
-            font-size: .85rem;
-            font-weight: 500;
-            border: 1px solid var(--border-strong);
-            border-radius: 6px;
-            background: #fff;
-            color: var(--accent);
-            text-decoration: none;
-        }
-        .btn i { font-size: .82rem; }
-        .btn:hover { opacity: 1; background: #eef3fa; border-color: #b9c6dc; }
-        .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-        .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
-
-        /* ================= ABOUT ================= */
-        .profile-section { display: flex; align-items: flex-start; gap: 3.5rem; }
-        .profile-photo { flex-shrink: 0; width: 360px; max-width: 100%; }
-        .profile-photo img {
-            display: block;
-            width: 100%;
-            height: auto;
-            border-radius: 4px;
-            border: 2px solid #000;
-            box-shadow: 0 6px 22px rgba(0, 0, 0, .08);
-        }
-        .profile-info { flex: 1; min-width: 0; }
-        .profile-info h2 { margin-bottom: .4rem; }
-        .tagline { font-size: 1.02rem; color: var(--text-muted); margin-bottom: 1.6rem; letter-spacing: .2px; }
-        .bio-section p { margin-bottom: 1.15rem; line-height: 1.75; color: var(--text-soft); }
-        .favorite-quote {
-            max-width: 700px;
-            margin: 3rem auto 0;
-            padding: 1.2rem 1.8rem;
-            text-align: center;
-            font-style: italic;
-            color: var(--text-soft);
-            background: var(--card-bg);
-            border: 1px solid var(--border-strong);
-            border-radius: 8px;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
-        }
-
-        /* ================= EDUCATION / EXPERIENCE ================= */
-        .split-card { display: flex; flex-direction: row; align-items: stretch; padding: 0; overflow: hidden; }
-        .split-logo {
-            width: 35%;
-            min-height: 220px;
-            padding: 2rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #fafaf8;
-            border-right: 1px solid var(--border);
-        }
-        .split-logo img { width: auto; height: auto; object-fit: contain; max-width: 230px; max-height: 230px; }
-        .split-content { width: 65%; padding: 1.6rem 1.7rem; }
-        .split-content h3 { margin-bottom: .4rem; font-size: 1.4rem; }
-        .split-content h4 { margin-bottom: .5rem; font-size: 1rem; font-weight: 500; color: var(--text-muted); }
-        .split-content h5 { margin: 0 0 1rem; font-size: .95rem; font-weight: 500; color: var(--text-muted); }
-        .split-content p { margin-bottom: .8rem; line-height: 1.7; }
-        .education-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .98rem; }
-        .education-table th, .education-table td { padding: .45rem .7rem; border-bottom: 1px solid var(--border); text-align: left; }
-        .education-table th { font-weight: 600; }
-        .education-table td { color: var(--text-soft); }
-        .education-cgpa { margin-top: 1rem; font-weight: 600; }
-        .stacked-cards { display: flex; flex-direction: column; gap: 1.6rem; }
-
-        /* ================= RESEARCH / POSTERS ================= */
-        .institute-card { padding: 0; overflow: hidden; margin-bottom: 2rem; }
-        .institute-logo {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 2rem 2rem 1.2rem;
-            background: #fafaf8;
-            border-bottom: 1px solid var(--border);
-            min-height: 215px;
-        }
-        .institute-logo img { width: auto; height: auto; max-width: 240px; max-height: 240px; object-fit: contain; }
-        .institute-content { padding: 1.7rem 1.8rem; }
-        .institute-content > h3 { text-align: center; font-size: 1.6rem; margin-bottom: 1.5rem; }
-        .research-project { padding-bottom: 1.7rem; margin-bottom: 1.7rem; border-bottom: 1px solid var(--border); }
-        .research-project:last-child { border: 0; margin-bottom: 0; padding-bottom: 0; }
-        .research-project h4 { font-size: 1.22rem; font-weight: 600; line-height: 1.4; margin-bottom: .35rem; }
-        .research-project .card-subtitle { margin-bottom: .85rem; }
-        .research-project .card-details { margin-bottom: .35rem; }
-
-        /* ================= NEW: ACHIEVEMENTS ================= */
-        .achievement-category { margin-top: 2.2rem; }
-        .achievement-category:first-of-type { margin-top: .5rem; }
-        .achievement-category h3 {
-            font-size: 1.45rem;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border-strong);
-            padding-bottom: .45rem;
-            margin-bottom: 1.2rem;
-        }
-        .achievement-list { display: grid; gap: 1rem; }
-        .achievement-card { padding: 1.3rem 1.5rem; }
-        .achievement-card h4 { font-size: 1.17rem; font-weight: 600; line-height: 1.4; margin-bottom: .3rem; }
-        .achievement-card p { color: var(--text-soft); font-size: .98rem; line-height: 1.65; }
-        .achievement-card .achievement-meta { color: var(--text-muted); font-size: .9rem; font-style: italic; margin-bottom: .35rem; }
-        .achievement-featured { border-left: 4px solid var(--accent); }
-        .poster-selection { color: var(--accent); font-weight: 600; }
-        .poster-info { font-size: 1.03rem; }
-
-        /* ================= CONTACT / FOOTER ================= */
-        #contact h3 i { margin-right: .45rem; color: var(--accent); }
-        #contact .card-details i { margin-right: .3rem; color: var(--accent); }
-        .contact-cta { color: var(--text-soft); margin-top: 2.5rem; text-align: center; }
-        footer {
-            text-align: center;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border);
-            margin-top: 3.5rem;
-            padding: 2rem;
-            font-size: .92rem;
-        }
-
-        /* ================= RESPONSIVE ================= */
-        @media (max-width: 900px) {
-            .header-social > a { display: none; }
-        }
-        @media (max-width: 768px) {
-            body { font-size: 17px; }
-            .header-inner { padding: 1.2rem 1.4rem; gap: .6rem; }
-            .header-social { gap: .7rem; }
-            .logo { font-size: 1.5rem; min-width: 0; }
-            .mobile-nav { right: 1.2rem; }
-            main { padding: 2.5rem 1.5rem 1.5rem; }
-            section h2 { font-size: 1.8rem; }
-            .grid-2 { grid-template-columns: 1fr; }
-            .profile-section { flex-direction: column; align-items: center; gap: 2rem; }
-            .profile-photo { width: 260px; }
-            .profile-info { width: 100%; }
-            .split-card { flex-direction: column; }
-            .split-logo { width: 100%; min-height: 180px; border-right: 0; border-bottom: 1px solid var(--border); }
-            .split-logo img { max-width: 160px; max-height: 160px; }
-            .split-content { width: 100%; padding: 1.4rem 1.5rem; }
-            .split-content h3 { font-size: 1.25rem; }
-            .institute-logo { padding: 1.5rem 1.5rem 1rem; }
-            .institute-content { padding: 1.4rem 1.5rem; }
-            .institute-content > h3 { font-size: 1.4rem; }
-        }
-        @media (max-width: 420px) {
-            .header-inner { padding: 1rem; }
-            .logo { font-size: 1.2rem; white-space: normal; line-height: 1.2; }
-            .mobile-nav { right: .75rem; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            section.active { animation: none; }
-            .card { transition: none; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Maitreya Sameer Ganu — Data Science &amp; Statistics</title>
+  <meta name="author" content="Maitreya Sameer Ganu">
+  <meta name="description" content="Maitreya Sameer Ganu, BS–MS Data Science student at IISER Thiruvananthapuram and DST INSPIRE scholar. Research in Bayesian statistics, network science and single-cell genomics.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="mg-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="mg-fonts-google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    const root = document.documentElement;
+    let savedMode;
+    try { savedMode = localStorage.getItem('mg-theme'); } catch {}
+    root.dataset.theme = savedMode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    root.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="field.js"></script>
+  <script defer src="site.js"></script>
 </head>
 <body>
-    <!-- ================= HEADER ================= -->
-    <header>
-        <div class="header-inner">
-            <a href="#home" class="logo" data-section="home">Maitreya Sameer Ganu</a>
-            <div class="header-social">
-                <a href="https://www.linkedin.com/in/maitreya-ganu-673995286" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/MaitreyaGanu" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="mailto:maitreyaganu@gmail.com" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
-                <div class="header-search">
-                    <button class="header-search-button" id="search-button" type="button" aria-label="Search website" aria-expanded="false" aria-controls="search-box"><i class="fas fa-magnifying-glass"></i></button>
-                    <div class="search-box" id="search-box">
-                        <input type="search" id="search-input" class="search-input" placeholder="Search my website..." autocomplete="off" aria-label="Search content">
-                        <div class="search-results" id="search-results" aria-live="polite"></div>
-                    </div>
-                </div>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13.2A9.1 9.1 0 1 1 10.8 3 7.1 7.1 0 0 0 21 13.2Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.5 4.5 6 6m12 12 1.5 1.5M4.5 19.5 6 18M18 6l1.5-1.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7.4"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5.8h18M3 12h18M3 18.2h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.6"/><path d="M15 5V4.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.2" y="4.55" width="19.6" height="14.9" rx="2.6"/><path d="m3 6 7.7 6.1a2 2 0 0 0 2.6 0L21 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M12.5 2H6.7A2.7 2.7 0 0 0 4 4.7v14.6A2.7 2.7 0 0 0 6.7 22H17a2.7 2.7 0 0 0 2.7-2.7V9z"/><path d="M12.5 2v5.5A1.5 1.5 0 0 0 14 9h5.7M8 13h8m-8 4h5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.07-.7.07-.7 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.3 1.19-3.12-.12-.3-.51-1.48.11-3.08 0 0 .97-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.21-1.5 3.2-1.2 3.2-1.2.63 1.6.24 2.79.12 3.1.74.81 1.18 1.84 1.18 3.1 0 4.46-2.71 5.44-5.3 5.73.42.37.79 1.07.79 2.16v3.18c0 .32.2.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3.12 1.5h17.75a1.63 1.63 0 0 1 1.63 1.63v17.74a1.63 1.63 0 0 1-1.63 1.63H3.12a1.62 1.62 0 0 1-1.62-1.63V3.13A1.62 1.62 0 0 1 3.12 1.5ZM4.6 9.38h3.1V19.4H4.6zM6.15 4.4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm3.55 5h2.99v1.36h.04C13.15 10 14.16 9.1 15.7 9.1c3.15 0 3.75 2.08 3.75 4.8v5.5h-3.12v-4.87c0-1.15-.02-2.68-1.63-2.68-1.64 0-1.89 1.26-1.89 2.59v4.96H9.7z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#home"><img src="mg-mark.svg" width="41" height="34" alt="">Maitreya Ganu</a>
+      <nav class="tabs" aria-label="Primary"><a href="#home">Home</a><a href="#research">Research</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+      <div class="tools">
+        <button class="icon" id="find" aria-label="Search website" title="Search (Ctrl or ⌘ + K)" aria-haspopup="dialog"><svg class="ico search" aria-hidden="true"><use href="#i-search"></use></svg></button>
+        <button class="icon" id="theme" aria-label="Switch to dark mode"><svg class="ico moon" aria-hidden="true"><use href="#i-moon"></use></svg><svg class="ico sun" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+        <button class="icon" id="menu" aria-expanded="false" aria-controls="sitemap" title="Menu" aria-label="Open menu"><svg class="ico menu" aria-hidden="true"><use href="#i-menu"></use></svg><svg class="ico close" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <nav id="sitemap" aria-label="All sections" hidden><a href="#home">Home</a><a href="#research">Research</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#achievements">Achievements</a><a href="#poster-presentations">Poster presentations</a><a href="#contact">Contact</a></nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="home" class="page current" aria-label="Home">
+      <div class="hero">
+        <div class="wrap intro">
+          <div class="bio" data-search="About Maitreya Sameer Ganu" data-keywords="biostatistics bioinformatics probabilistic modeling DST Department of Science and Technology GitHub LinkedIn email about me">
+            <h1>Maitreya Sameer Ganu</h1>
+            <p class="role">BS–MS Data Science at <a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram</a></p>
+            <p class="summary">I’m a DST INSPIRE Scholar working on Bayesian statistics, network science, and computational biology. I build probabilistic models to study how gene expression varies across individual cells.</p>
+            <div class="actions">
+              <a class="primary" href="https://github.com/msgwebsite/portfolio/releases/download/documents-v1/maitreyaCV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download CV (PDF)">Download CV <svg class="ico download" aria-hidden="true"><use href="#i-download"></use></svg></a>
+              <a class="social" href="https://www.linkedin.com/in/maitreya-ganu-673995286" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="ico linkedin" aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+              <a class="social" href="https://github.com/MaitreyaGanu" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="ico github" aria-hidden="true"><use href="#i-github"></use></svg></a>
+              <a class="social" href="mailto:maitreyaganu@gmail.com" aria-label="Email" title="Email"><svg class="ico mail" aria-hidden="true"><use href="#i-mail"></use></svg></a>
             </div>
-            <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
-                <span></span><span></span><span></span>
-            </button>
+          </div>
+          <div class="portrait">
+            <canvas id="field" aria-hidden="true" width="1800" height="960"></canvas>
+            <img src="mg-images-maitreya.webp" alt="Maitreya Sameer Ganu" width="1024" height="1536" fetchpriority="high">
+          </div>
         </div>
-        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-            <a href="#home" data-section="home">About</a>
-            <a href="#education" data-section="education">Education</a>
-            <a href="#experience" data-section="experience">Experience</a>
-            <a href="#achievements" data-section="achievements">Achievements</a>
-            <a href="#poster-presentations" data-section="poster-presentations">Poster Presentations</a>
-            <a href="#research" data-section="research">Research</a>
-            <a href="#technical-writeups" data-section="technical-writeups">Write-ups!</a>
-            <a href="#contact" data-section="contact">Contact</a>
-        </nav>
-    </header>
-
-    <main>
-        <!-- ================= ABOUT / HOME ================= -->
-        <section id="home" class="active">
-            <div class="profile-section">
-                <div class="profile-photo">
-                    <img src="me.png" alt="Maitreya Sameer Ganu">
-                </div>
-                <div class="profile-info">
-                    <h2>About Me</h2>
-                    <p class="tagline">
-                        Department of Science &amp; Technology (DST), Government of India &mdash; INSPIRE Scholar<br>
-                        Data Science | Bayesian Statistics | Network Science | Bioinformatics | Biostatistics
-                    </p>
-                    <div class="bio-section">
-                        <p>Hi, I'm Maitreya! I'm a BS-MS Data Science student at
-                            <a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram</a>,
-                            where I spend most of my time on Bayesian statistics, probabilistic modeling, and network science.
-                            I like building principled models for messy, high-dimensional data &mdash; especially single-cell genomics
-                            like scRNA-seq and scATAC-seq. I am also grateful to be an INSPIRE SHE Scholar! Lately I've been
-                            most excited about Bayesian inference, unsupervised feature selection, and applying probabilistic
-                            models to real-world data for better interpretability.</p>
-                        <p>I've been lucky to do research internships and poster presentations at premier institutes like
-                            <a href="https://iitb.ac.in/" target="_blank" rel="noopener noreferrer">IIT Bombay</a>,
-                            <a href="https://iitgoa.ac.in/" target="_blank" rel="noopener noreferrer">IIT Goa</a>,
-                            <a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">IISER Pune</a>, and
-                            <a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram</a>,
-                            working on everything from Poisson mixture models, Bayesian statistics, estimation of selected
-                            parameters and bioinformatics to network science and real-life optimization problems using
-                            data warehousing techniques.</p>
-                        <p>Outside of research, I'm a Tabla artist, a footballer, math enthusiast, and a lifelong fan of
-                            Hindustani classical music. On campus I've served as a Student Placement Coordinator and
-                            spokesperson for the Music Club. Feel free to look around and reach out any time &mdash; you can find me on
-                            <a href="https://www.linkedin.com/in/maitreya-ganu-673995286" target="_blank" rel="noopener noreferrer">LinkedIn</a>,
-                            <a href="https://github.com/MaitreyaGanu" target="_blank" rel="noopener noreferrer">GitHub</a>, or over
-                            <a href="mailto:maitreyaganu@gmail.com">Email</a>.</p>
-                    </div>
-                </div>
+      </div>
+      <div class="wrap home-section">
+        <div class="section-heading">
+          <h2>Current work</h2>
+          <a class="text-link" href="#research">View all research <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+        <div id="featured" class="grid"></div>
+        <noscript><a href="#genes">Feature selection for single-cell RNA sequencing</a> · <a href="#inverse-gaussian">Inverse Gaussian models</a></noscript>
+        <div class="aside-note" id="outside" data-search="Outside research">
+          <h2>Outside research</h2>
+          <p>I play tabla and football, and I love Hindustani classical music. At IISER, I’ve helped students find internships and organized events for the data science and music clubs.</p>
+          <a class="text-link" href="#experience">Campus experience <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="page wrap inner" id="research" aria-label="Research">
+      <h1>Research &amp; projects</h1>
+      <div class="research-tools">
+        <div class="filters" role="group" aria-label="Filter projects by institution">
+          <button aria-pressed="true" data-filter="all">All projects</button>
+          <button aria-pressed="false" data-filter="iisertvm">IISER Thiruvananthapuram</button>
+          <button aria-pressed="false" data-filter="iitgoa">IIT Goa</button>
+          <button aria-pressed="false" data-filter="iiserpune">IISER Pune</button>
+        </div>
+        <a class="text-link" href="#poster-presentations">Poster presentations <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+      <div class="grid" id="catalog">
+        <article class="project" id="genes" data-institute="iitgoa" data-search="Unsupervised feature selection for single‑cell RNA sequencing" data-keywords="Unsupervised Feature Selection for scRNA-seq Data Bayesian Inference Poisson Factor Analysis Information Theory Feature Selection" data-featured>
+          <div class="art"><img src="mg-images-helix.webp" width="1600" height="760" alt="" loading="lazy"></div>
+          <div class="card-copy">
+            <p class="meta"><span>IIT Goa</span> · Preprint in preparation</p>
+            <h2><a class="project-title" href="#genes">Unsupervised feature selection for single‑cell RNA sequencing</a></h2>
+            <p class="brief">I’m developing methods to identify informative genes without relying on predefined cell labels.</p>
+            <span class="card-arrow" aria-hidden="true"><svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            <div class="full">
+              <p class="supervisor"><a href="https://iitgoa.ac.in/" target="_blank" rel="noopener noreferrer">IIT Goa</a> · <a href="https://clintpgeorge.github.io/" target="_blank" rel="noopener noreferrer">Dr. Clint P. George</a> · May 2026 – Jul 2026</p>
+              <p>I proposed PLit (Poisson Length Information Test) and ReThiN (Reproducibility via Thinning). PLit scores genes by how efficiently a model describes their counts. ReThiN asks whether a gene’s signal holds up when its counts are split at random. I benchmarked both methods on seven public scRNA-seq datasets.</p>
+              <div class="resources"><a href="https://github.com/msgwebsite/portfolio/releases/download/internship-certificates/iitgoasummer2026.pdf" target="_blank" rel="noopener noreferrer">Certificate <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a><a href="https://github.com/msgwebsite/portfolio/releases/download/projects/PLit_ReThiN.pdf" target="_blank" rel="noopener noreferrer">Report <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a><a href="#poster-presentations">Poster presentation <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
             </div>
-
-            <div style="margin-top: 2.2rem;">
-                <h2 style="text-align: center; margin-bottom: 1.8rem;"><u>Currently working on</u> :</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Unsupervised Feature Selection for Genes</h3>
-                        <p class="card-subtitle"><a href="https://iitgoa.ac.in/" target="_blank" rel="noopener noreferrer">IIT Goa</a> &middot; Under
-                            <a href="https://clintpgeorge.github.io/" target="_blank" rel="noopener noreferrer">Dr. Clint P. George</a></p>
-                        <p class="card-details">Developing unsupervised feature selection methods for gene-level data, with a focus on identifying informative biological features without relying on predefined labels.</p>
-                        <p class="card-details"><strong>Research paper preprint currently under writing.</strong></p>
-                    </div>
-                    <div class="card">
-                        <h3>Estimation of Selected Parameters for Inverse Gaussian</h3>
-                        <p class="card-subtitle"><a href="https://www.iisertvm.ac.in/faculty/masih" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram</a> &middot; Under
-                            <a href="https://sites.google.com/view/masihuddin" target="_blank" rel="noopener noreferrer">Dr. Md. Masihuddin</a></p>
-                        <p class="card-details">Ongoing major project focused on the inference and estimation of selected parameters of the Inverse Gaussian distribution under various diverse populations.</p>
-                        <p class="card-details"><strong>Ongoing Major Project</strong></p>
-                    </div>
-                </div>
-                <div class="favorite-quote">&ldquo;Obsession beats talent, EVERYTIME.&rdquo;</div>
+          </div>
+        </article>
+        <article class="project" id="inverse-gaussian" data-institute="iisertvm" data-search="Estimating selected parameters in inverse Gaussian models" data-keywords="Estimation of Selected Parameters for Inverse Gaussian " data-featured>
+          <div class="art"><img src="mg-images-gaussian.webp" width="1600" height="760" alt="" loading="lazy"></div>
+          <div class="card-copy">
+            <p class="meta"><span>IISER Thiruvananthapuram</span> · Major project</p>
+            <h2><a class="project-title" href="#inverse-gaussian">Estimating selected parameters in inverse Gaussian models</a></h2>
+            <p class="brief">I study how selecting a population affects estimates of its parameters.</p>
+            <span class="card-arrow" aria-hidden="true"><svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            <div class="full">
+              <p class="supervisor"><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram</a> · <a href="https://sites.google.com/view/masihuddin" target="_blank" rel="noopener noreferrer">Dr. Md. Masihuddin</a> · Major project</p>
+              <p>When data guide the choice of a population, that selection can also affect the estimates we report. My major project studies this problem for populations modeled by inverse Gaussian distributions.</p>
+              <div class="resources"><a href="https://www.iisertvm.ac.in/faculty/masih" target="_blank" rel="noopener noreferrer">Faculty profile <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a></div>
             </div>
-        </section>
-
-        <!-- ================= EDUCATION ================= -->
-        <section id="education">
-            <h2><u>Education</u></h2>
-            <div class="stacked-cards">
-                <div class="card split-card education-card">
-                    <div class="split-logo"><img src="IISER_Thiruvananthapuram_Logo.svg" alt="IISER Thiruvananthapuram logo"></div>
-                    <div class="split-content">
-                        <h3>BS-MS (Dual Degree), Data Science Major</h3>
-                        <p class="card-subtitle">IISER Thiruvananthapuram<br>Aug 2023 &ndash; Present</p>
-                        <p class="card-details">Currently pursuing a BS-MS program in Data Science, building a strong foundation in statistical modeling, machine learning algorithms, mathematics, and computational techniques.</p>
-                        <table class="education-table">
-                            <thead><tr><th>Semester</th><th>SGPA</th></tr></thead>
-                            <tbody>
-                                <tr><td>Semester 1</td><td>8.81</td></tr>
-                                <tr><td>Semester 2</td><td>9.00</td></tr>
-                                <tr><td>Semester 3</td><td>8.87</td></tr>
-                                <tr><td>Semester 4</td><td>9.57</td></tr>
-                                <tr><td>Semester 5</td><td>9.32</td></tr>
-                                <tr><td>Semester 6</td><td>9.71</td></tr>
-                                <tr><td>Semester 7</td><td>9.83</td></tr>
-                            </tbody>
-                        </table>
-                        <p class="education-cgpa">CGPA till date: 9.285</p>
-                    </div>
-                </div>
-                <div class="card split-card education-card">
-                    <div class="split-logo"><img src="sp.png" alt="Sir Parshurambhau College logo"></div>
-                    <div class="split-content">
-                        <h3>Higher Secondary Education (Science Stream)</h3>
-                        <p class="card-subtitle">Sir Parshurambhau College, Pune<br>Aug 2021 &ndash; May 2023</p>
-                        <p class="card-details">Secured 92.5% in MSBSHSE Board Science-Stream Exams and completed higher secondary education with a focus on Physics, Chemistry, Mathematics, Biology, PE, German, Environmental Sciences, and English literature. Secured 5th overall rank in college and 2nd rank in the science stream. Awarded the SP College Merit Scholarship, along with the INSPIRE-SHE Scholarship from the Government of India.</p>
-                    </div>
-                </div>
-                <div class="card split-card education-card">
-                    <div class="split-logo"><img src="sems.png" alt="Sevasadan English Medium School logo"></div>
-                    <div class="split-content">
-                        <h3>Matriculation (SSC)</h3>
-                        <p class="card-subtitle">Sevasadan English Medium School, Pune<br>June 2008 &ndash; March 2021</p>
-                        <p class="card-details">Secured 95% in Class X CBSE Board Exams.</p>
-                    </div>
-                </div>
+          </div>
+        </article>
+        <article class="project" id="food" data-institute="iisertvm" data-search="Improving university food procurement" data-keywords="Optimizing Institutional Food Systems via Transactional Data: A Residential University Case Study Data Warehousing ETL Business Intelligence Benford&#x27;s Law Network Analysis Association Rule Mining">
+          <div class="art"><img src="mg-images-storage.webp" width="1600" height="760" alt="" loading="lazy"></div>
+          <div class="card-copy">
+            <p class="meta"><span>IISER Thiruvananthapuram</span> · Apr 2026</p>
+            <h2><a class="project-title" href="#food">Improving university food procurement</a></h2>
+            <p class="brief">Using transaction records to trace spending, vendor dependencies, and food waste on campus.</p>
+            <span class="card-arrow" aria-hidden="true"><svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            <div class="full">
+              <p class="supervisor"><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram</a> · Dr. Zakaria Laskar · Course Project · Apr 2026</p>
+              <p>I built a data warehouse for a residential university’s dining expenditure, from cleaning transaction records to analyzing spending over time. I used OLAP, Benford’s law, network analysis, and frequent pattern mining to identify procurement inefficiencies and periods at risk of higher food waste.</p>
+              <div class="resources"><a href="https://github.com/msgwebsite/portfolio/releases/download/projects/DWBI.pdf" target="_blank" rel="noopener noreferrer">Report <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a><a href="https://maitreyaganu.github.io/shodh/" target="_blank" rel="noopener noreferrer">Interactive demo <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a><a href="https://github.com/MaitreyaGanu/shodh/tree/main" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a></div>
             </div>
-        </section>
-
-        <!-- ================= EXPERIENCE ================= -->
-        <section id="experience">
-            <h2><u>Experience</u></h2>
-            <div class="stacked-cards">
-                <div class="card split-card experience-card">
-                    <div class="split-logo"><img src="pcpc.png" alt="Placement Cell logo"></div>
-                    <div class="split-content">
-                        <h3>Placement and Career Promotion Cell</h3>
-                        <h4>IISER Thiruvananthapuram</h4>
-                        <h5>Student Coordinator &middot; 2024&ndash;2026</h5>
-                        <p>As Student Coordinator, I reached out to and brought many startups and established companies to campus for placement opportunities, bridging the gap between industry and academia. I also conducted sessions for juniors &mdash; including CV building, interview preparation, and career guidance &mdash; to help them navigate placements and secure internships.</p>
-                        <p>Furthermore, I restructured the Placement Cell's organizational hierarchy and expanded its scale by approximately fivefold. Established connections with organizations including TCS, Deloitte, Macleods Pharmaceuticals, SciAstra, Tallento.ai, Skillairo, and others. On average, at least three internship or PhD opportunities were facilitated each month. Contributed to the planning and execution of placement drives and pre-placement talks. Initiated collaborations and discussions with Placement Cells at other IISERs and NISER to strengthen placement opportunities, particularly within research-oriented institutions.</p>
-                    </div>
-                </div>
-                <div class="card split-card experience-card">
-                    <div class="split-logo"><img src="kernel.png" alt="KerNeL logo"></div>
-                    <div class="split-content">
-                        <h3>KerNeL &mdash; Official Data Science Departmental Club</h3>
-                        <h4>IISER Thiruvananthapuram</h4>
-                        <h5>Core Coordinator &amp; Head of Events &middot; 2026&ndash;Present</h5>
-                        <p>Was selected as the primary coordinator and Head for KerNeL, the official Data Science departmental club at IISER Thiruvananthapuram, which emphasizes research-oriented aspects of Data Science alongside its applications. Currently serving as Core Coordinator and Head of Events Team, with responsibilities spanning the planning and execution of academic events and hands-on sessions, as well as coordination of merchandise and financial activities.</p>
-                        <p>Learn more about KerNeL: <a href="https://dsciisertvm.netlify.app/" target="_blank" rel="noopener noreferrer">dsciisertvm.netlify.app</a></p>
-                    </div>
-                </div>
-                <div class="card split-card experience-card">
-                    <div class="split-logo"><img src="music.png" alt="Music Club logo"></div>
-                    <div class="split-content">
-                        <h3>Music Club</h3>
-                        <h4>IISER Thiruvananthapuram</h4>
-                        <h5>Spokesperson &middot; 2025&ndash;2026</h5>
-                        <p>Served as spokesperson and a member of the club's decision-making committee. Organized jamming sessions, coordinated performances like ISHYA, and managed logistics for major cultural events including IICM 2025, while actively performing Tabla at campus events.</p>
-                    </div>
-                </div>
-                <div class="card split-card experience-card">
-                    <div class="split-logo"><img src="cmit.png" alt="Club of Mathematics logo"></div>
-                    <div class="split-content">
-                        <h3>Club of Mathematics, IISER Thiruvananthapuram (CMIT)</h3>
-                        <h4>IISER Thiruvananthapuram</h4>
-                        <h5>Finance Head &middot; 2023&ndash;2024</h5>
-                        <p>Managed merchandise financing and provided key administrative support during the Frontier Symposium in Mathematics, 2023, ensuring smooth financial operations and successful event execution.</p>
-                    </div>
-                </div>
+          </div>
+        </article>
+        <article class="project" id="design" data-institute="iisertvm" data-search="Design and analysis of experiments" data-keywords="Design and Analysis of Experiments RCBD Latin Square Designs Factorial Designs Clinical Trials">
+          <div class="art"><img src="mg-images-experiments.webp" width="1600" height="760" alt="" loading="lazy"></div>
+          <div class="card-copy">
+            <p class="meta"><span>IISER Thiruvananthapuram</span> · Dec 2025</p>
+            <h2><a class="project-title" href="#design">Design and analysis of experiments</a></h2>
+            <p class="brief">Comparing experimental designs for randomized clinical trials.</p>
+            <span class="card-arrow" aria-hidden="true"><svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            <div class="full">
+              <p class="supervisor"><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram</a> · Prof. Priyanka Majumder · Dec 2025</p>
+              <p>I studied randomized complete block, Latin square, and factorial designs. I applied these methods to model clinical trial outcomes and reduce the influence of confounding variables.</p>
+              <div class="resources"><a href="https://github.com/msgwebsite/portfolio/releases/download/projects/doe.pdf" target="_blank" rel="noopener noreferrer">Report <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a></div>
             </div>
-        </section>
-
-        <!-- ================= NEW: ACHIEVEMENTS ================= -->
-        <section id="achievements">
-            <h2><u>Achievements</u></h2>
-            <p>A selection of academic distinctions, scholarships, awards, and research recognitions.</p>
-
-            <div class="achievement-category">
-                <h3>Academic Distinctions &amp; Awards</h3>
-                <div class="achievement-list">
-                    <div class="card achievement-card achievement-featured">
-                        <h4>Selected for ResCon'26 &mdash; IIT Bombay</h4>
-                        <p class="achievement-meta">2026 &middot; Research Poster Presentation Competition</p>
-                        <p>Selected for the ResCon'26 poster presentation competition at the Indian Institute of Technology Bombay (IIT Bombay).</p>
-                    </div>
-                    <div class="card achievement-card">
-                        <h4>INSPIRE Scholar &mdash; Department of Science &amp; Technology, Government of India</h4>
-                        <p>Awarded the INSPIRE-SHE Scholarship for ranking among the top 1% of eligible students.</p>
-                    </div>
-                    <div class="card achievement-card">
-                        <h4>SP College Merit Scholarship</h4>
-                        <p>Secured 2nd rank in the Science Stream in the MSBSHSE Class 12 examinations at Sir Parshurambhau College.</p>
-                    </div>
-                    <div class="card achievement-card">
-                        <h4>Rangotsav Golden Art Merit Award</h4>
-                        <p>Received national-level recognition for artistic excellence.</p>
-                    </div>
-                    <div class="card achievement-card">
-                        <h4>English Marathon Awards</h4>
-                        <p>Received multiple state-level and district-level awards for English proficiency.</p>
-                    </div>
-                    <div class="card achievement-card">
-                        <h4>NPTEL German-I Course Topper</h4>
-                        <p>Ranked among the top 5% of learners in the NPTEL German-I course, qualifying for eligibility for the NPTEL Post-Baccalaureate Fellowship.</p>
-                    </div>
-                </div>
+          </div>
+        </article>
+        <article class="project" id="poisson" data-institute="iiserpune" data-search="Hierarchical Bayesian Poisson mixture models" data-keywords="Hierarchical Bayesian Poisson Mixture Models Hierarchical Bayesian Poisson Mixture Models Clustering Single-cell">
+          <div class="art"><img src="mg-images-clusters.webp" width="1600" height="760" alt="" loading="lazy"></div>
+          <div class="card-copy">
+            <p class="meta"><span>IISER Pune</span> · May – Jul 2025</p>
+            <h2><a class="project-title" href="#poisson">Hierarchical Bayesian Poisson mixture models</a></h2>
+            <p class="brief">Clustering single cells from RNA expression and chromatin accessibility data.</p>
+            <span class="card-arrow" aria-hidden="true"><svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            <div class="full">
+              <p class="supervisor"><a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">IISER Pune</a> · Dr. Leelavati Narlikar · May 2025 – Jul 2025</p>
+              <p>I developed a Bayesian clustering framework based on Poisson mixture models for scRNA-seq and scATAC-seq data. I compared clustering accuracy and computation time with standard machine learning pipelines and tools including Seurat.</p>
+              <div class="resources"><a href="https://github.com/msgwebsite/portfolio/releases/download/internship-certificates/iiserpunesummer2025.pdf" target="_blank" rel="noopener noreferrer">Certificate <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a><a href="https://github.com/msgwebsite/portfolio/releases/download/projects/PMM.pdf" target="_blank" rel="noopener noreferrer">Report <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a><a href="https://github.com/MaitreyaGanu/Poisson-Mixture-Models" target="_blank" rel="noopener noreferrer">Code <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a></div>
             </div>
-
-        </section>
-
-        <!-- ================= NEW: POSTER PRESENTATIONS ================= -->
-        <section id="poster-presentations">
-            <h2><u>Poster Presentations</u></h2>
-            <p>Research presentations and selections at academic conferences and competitions.</p>
-
-            <div class="card institute-card poster-institute-card">
-                <div class="institute-logo">
-                    <!-- Add iitb.svg to the same GitHub folder as index.html. -->
-                    <img src="iitb.svg" alt="Indian Institute of Technology Bombay logo">
-                </div>
-                <div class="institute-content">
-                    <h3>Indian Institute of Technology (IIT), Bombay</h3>
-                    <div class="research-project">
-                        <h4>ResCon'26 &mdash; Poster Presentation Competition</h4>
-                        <p class="card-subtitle">IIT Bombay &middot; 2026</p>
-                        <p class="poster-info"><span class="poster-selection">Selected for poster presentation competition.</span></p>
-                        <p class="card-details">Research on unsupervised feature selection for single-cell RNA sequencing (scRNA-seq), featuring the proposed PLit and ReThiN methods.</p>
-                        <div class="tags">
-                            <span class="tag">ResCon'26</span>
-                            <span class="tag">Poster Presentation</span>
-                            <span class="tag">Unsupervised Feature Selection</span>
-                            <span class="tag">scRNA-seq</span>
-                        </div>
-                    </div>
-                </div>
+          </div>
+        </article>
+        <article class="project" id="communities" data-institute="iisertvm" data-search="Community detection and network analysis" data-keywords="Community Detection &amp; Network Analysis Graph Theory Modularity Optimization NetworkX Community Detection">
+          <div class="art"><img src="mg-images-network.webp" width="1600" height="760" alt="" loading="lazy"></div>
+          <div class="card-copy">
+            <p class="meta"><span>IISER Thiruvananthapuram</span> · Dec 2024</p>
+            <h2><a class="project-title" href="#communities">Community detection and network analysis</a></h2>
+            <p class="brief">Finding communities in neural pathways, protein interactions, and road networks.</p>
+            <span class="card-arrow" aria-hidden="true"><svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            <div class="full">
+              <p class="supervisor"><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram</a> · Dr. Saptarshi Bej · Dec 2024</p>
+              <p>I used NetworkX to partition networks by optimizing modularity. Visualizing each partition helped me compare the structure of communities across biological and infrastructure networks.</p>
+              <div class="resources"><a href="https://github.com/msgwebsite/portfolio/releases/download/internship-certificates/iisertvmwinter2024.pdf" target="_blank" rel="noopener noreferrer">Certificate <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a><a href="https://github.com/msgwebsite/portfolio/releases/download/projects/communitydetection.pdf" target="_blank" rel="noopener noreferrer">Report <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a><a href="https://github.com/msgwebsite/portfolio/releases/download/projects/modularity.pdf" target="_blank" rel="noopener noreferrer">Modularity Study <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a></div>
             </div>
-        </section>
-
-        <!-- ================= RESEARCH & PROJECTS ================= -->
-        <section id="research">
-            <h2><u>Research &amp; Projects</u></h2>
-            <p>I enjoy building statistically rigorous methods for challenging real-world problems. My research spans Bayesian inference, probabilistic modeling, computational biology, network science, and machine learning! Explore the projects below to learn more about my work :)</p>
-
-            <!-- IISER THIRUVANANTHAPURAM -->
-            <div class="card institute-card research-iisertvm">
-                <div class="institute-logo"><img src="IISER_Thiruvananthapuram_Logo.svg" alt="IISER Thiruvananthapuram logo"></div>
-                <div class="institute-content">
-                    <h3>Indian Institute of Science Education and Research, Thiruvananthapuram</h3>
-                    <div class="research-project">
-                        <h4>Estimation of Selected Parameters for Inverse Gaussian</h4>
-                        <p class="card-subtitle">Under Dr. Md. Masihuddin &middot; Ongoing Major Project</p>
-                        <p class="card-details">Ongoing major project focused on the estimation of selected parameters of the Inverse Gaussian distribution, for different types of populations.</p>
-                    </div>
-                    <div class="research-project">
-                        <h4>Optimizing Institutional Food Systems via Transactional Data: A Residential University Case Study</h4>
-                        <p class="card-subtitle">Under Dr. Zakaria Laskar &middot; Course Project &middot; Apr 2026</p>
-                        <p class="card-details">Developed a Data Warehousing and Business Intelligence framework to analyze institutional mess expenditure data. Built an end-to-end pipeline involving data cleaning, ETL, dimensional data warehousing, OLAP-style analysis, temporal trend analysis, Benford's Law, network analysis, and frequent pattern mining to identify procurement inefficiencies, vendor dependencies, and high-risk food wastage periods.</p>
-                        <div class="tags"><span class="tag">Data Warehousing</span><span class="tag">ETL</span><span class="tag">Business Intelligence</span><span class="tag">Benford's Law</span><span class="tag">Network Analysis</span><span class="tag">Association Rule Mining</span></div>
-                        <div class="card-actions">
-                            <a href="https://github.com/msgwebsite/portfolio/releases/download/projects/DWBI.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-file-lines"></i> Report</a>
-                            <a href="https://maitreyaganu.github.io/shodh/" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fas fa-arrow-up-right-from-square"></i> Try Interactive UI</a>
-                            <a href="https://github.com/MaitreyaGanu/shodh/tree/main" target="_blank" rel="noopener noreferrer" class="btn"><i class="fab fa-github"></i> GitHub</a>
-                        </div>
-                    </div>
-                    <div class="research-project">
-                        <h4>Community Detection &amp; Network Analysis</h4>
-                        <p class="card-subtitle">Under Dr. Saptarshi Bej &middot; Dec 2024</p>
-                        <p class="card-details">Applied modularity-based clustering across diverse complex networks &mdash; neural pathways, protein-protein interactions, and infrastructure (road) systems &mdash; using NetworkX and graph theory. Optimized community partitioning to reveal underlying topological structure and visualized the resulting network properties.</p>
-                        <div class="tags"><span class="tag">Graph Theory</span><span class="tag">Modularity Optimization</span><span class="tag">NetworkX</span><span class="tag">Community Detection</span></div>
-                        <div class="card-actions">
-                            <a href="https://github.com/msgwebsite/portfolio/releases/download/internship-certificates/iisertvmwinter2024.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-certificate"></i> Certificate</a>
-                            <a href="https://github.com/msgwebsite/portfolio/releases/download/projects/communitydetection.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-file-lines"></i> Report</a>
-                            <a href="https://github.com/msgwebsite/portfolio/releases/download/projects/modularity.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-file-lines"></i> Modularity Study</a>
-                        </div>
-                    </div>
-                    <div class="research-project">
-                        <h4>Design and Analysis of Experiments</h4>
-                        <p class="card-subtitle">Under Prof. Priyanka Majumder &middot; Dec 2025</p>
-                        <p class="card-details">Mastered core experimental design methodologies &mdash; RCBD, Latin Square, and factorial designs &mdash; to structure robust randomized clinical trials. Applied mathematical statistics to model trial outcomes while minimizing the impact of confounding variables, ensuring statistically rigorous and reproducible results.</p>
-                        <div class="tags"><span class="tag">RCBD</span><span class="tag">Latin Square Designs</span><span class="tag">Factorial Designs</span><span class="tag">Clinical Trials</span></div>
-                        <div class="card-actions"><a href="https://github.com/msgwebsite/portfolio/releases/download/projects/doe.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-file-lines"></i> Report</a></div>
-                    </div>
-                </div>
+          </div>
+        </article>
+        <article class="project" id="cryptography" data-institute="iiserpune" data-search="Algebraic foundations of cryptography" data-keywords="Cryptography Internship Public-Key Cryptography Symmetric-Key DES Algebraic Foundations">
+          <div class="art"><img src="mg-images-crypto.webp" width="1600" height="760" alt="" loading="lazy"></div>
+          <div class="card-copy">
+            <p class="meta"><span>IISER Pune</span> · May – Jul 2024</p>
+            <h2><a class="project-title" href="#cryptography">Algebraic foundations of cryptography</a></h2>
+            <p class="brief">A reading project on the mathematics of symmetric and public-key systems.</p>
+            <span class="card-arrow" aria-hidden="true"><svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            <div class="full">
+              <p class="supervisor"><a href="https://www.iiserpune.ac.in/" target="_blank" rel="noopener noreferrer">IISER Pune</a> · Prof. Soumen Maity (HoD, Mathematics) · May 2024 – Jul 2024</p>
+              <p>During this internship I studied the algebra behind cryptographic systems including DES and public-key infrastructure. My reading focused on security models and the assumptions behind protocol security.</p>
+              <div class="resources"><a href="https://github.com/msgwebsite/portfolio/releases/download/internship-certificates/iiserpunesummer2024.pdf" target="_blank" rel="noopener noreferrer">Certificate <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a></div>
             </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="page wrap inner" id="education" aria-label="Education">
+      <div class="section-heading">
+        <h1>Education</h1>
+        <a class="text-link" href="#achievements">Achievements <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+      <div class="schools grid">
+        <article id="iiser" data-search="IISER Thiruvananthapuram" data-keywords="Indian Institute of Science Education and Research BS MS TVM college Kerala">
+          <button class="zoom" data-group="campus" aria-label="Enlarge the IISER campus photograph"><img src="mg-images-iiser.jpg" alt="Aerial view of IISER Thiruvananthapuram" loading="lazy"><svg class="ico expand" aria-hidden="true"><use href="#i-expand"></use></svg></button>
+          <div class="school-content">
+            <div class="school-head"><img class="emblem" src="mg-logos-iiser.svg" alt="IISER Thiruvananthapuram logo"><span>Aug 2023 – Present</span></div>
+            <h2><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram</a></h2>
+            <p class="course">BS–MS in Data Science</p>
+            <p>My dual degree combines statistical modeling, machine learning, mathematics, and computational methods.</p>
+          </div>
+        </article>
+        <article id="sp-college" data-search="Sir Parashurambhau College" data-keywords="Sir Parshurambhau College SP Pune MSBSHSE higher secondary physics chemistry mathematics biology German PE English literature environmental sciences">
+          <button class="zoom" data-group="campus" aria-label="Enlarge the SP College campus photograph"><img src="mg-images-sp.jpg" alt="The main building and gardens of Sir Parashurambhau College, Pune" loading="lazy"><svg class="ico expand" aria-hidden="true"><use href="#i-expand"></use></svg></button>
+          <div class="school-content">
+            <div class="school-head"><img class="emblem" src="mg-logos-sp.png" alt="SP College crest"><span>Aug 2021 – May 2023</span></div>
+            <h2><a href="https://spcollegepune.ac.in/" target="_blank" rel="noopener noreferrer">Sir Parashurambhau College</a></h2>
+            <p class="course">Class XII · Science · Pune</p>
+            <p>I scored 92.5% in the Maharashtra State Board exams and ranked second in science and fifth overall at SP College.</p>
+          </div>
+        </article>
+        <article id="sevasadan" data-search="Sevasadan English Medium School" data-keywords="Matriculation SSC SEMS class 10 high school">
+          <button class="zoom" data-group="campus" aria-label="Enlarge the Sevasadan campus photograph"><img src="mg-images-sems.jpg" alt="The courtyard of Sevasadan English Medium School, Pune" loading="lazy"><svg class="ico expand" aria-hidden="true"><use href="#i-expand"></use></svg></button>
+          <div class="school-content">
+            <div class="school-head"><img class="emblem" src="mg-logos-sems.png" alt="Sevasadan school crest"><span>Jun 2008 – Mar 2021</span></div>
+            <h2><a href="https://sevasadanschool.in/about/english-medium-school" target="_blank" rel="noopener noreferrer">Sevasadan English Medium School</a></h2>
+            <p class="course">Class X · CBSE · Pune</p>
+            <p>I completed my secondary education in Pune and scored 95% in the Class X CBSE board exams.</p>
+          </div>
+        </article>
+      </div>
+      <figure class="grades" id="grades" data-search="Semester grades and CGPA" data-keywords="SGPA semester grades academic performance">
+        <figcaption><h2>SGPA by semester</h2><p>CGPA <strong>9.285</strong> / 10</p></figcaption>
+        <div class="plot" aria-hidden="true">
+          <span class="axis" style="top:0">10.0</span>
+          <span class="axis" style="top:33.333%">9.5</span>
+          <span class="axis" style="top:66.667%">9.0</span>
+          <span class="axis" style="top:100%">8.5</span>
+          <svg viewBox="0 0 600 150" preserveAspectRatio="none">
+            <defs><linearGradient x1="0" x2="0" y1="0" y2="1" id="shade">
+              <stop stop-color="currentColor" stop-opacity=".2"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+            </linearGradient></defs>
+            <polygon points="0,150 0,119 100,100 200,113 300,43 400,68 500,29 600,17 600,150" fill="url(#shade)"/>
+            <polyline points="0,119 100,100 200,113 300,43 400,68 500,29 600,17" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="point" style="left:0.0000%;top:79.3333%"><b>8.81</b></span><span class="term" style="left:0.0000%">1</span>
+          <span class="point" style="left:16.6667%;top:66.6667%"><b>9.00</b></span><span class="term" style="left:16.6667%">2</span>
+          <span class="point" style="left:33.3333%;top:75.3333%"><b>8.87</b></span><span class="term" style="left:33.3333%">3</span>
+          <span class="point" style="left:50.0000%;top:28.6667%"><b>9.57</b></span><span class="term" style="left:50.0000%">4</span>
+          <span class="point" style="left:66.6667%;top:45.3333%"><b>9.32</b></span><span class="term" style="left:66.6667%">5</span>
+          <span class="point" style="left:83.3333%;top:19.3333%"><b>9.71</b></span><span class="term" style="left:83.3333%">6</span>
+          <span class="point" style="left:100.0000%;top:11.3333%"><b>9.83</b></span><span class="term" style="left:100.0000%">7</span>
+        </div>
+        <div class="x-axis" aria-hidden="true">Semester</div>
+        <details><summary>View grade table <svg class="ico down" aria-hidden="true"><use href="#i-down"></use></svg></summary>
+          <table><thead><tr><th>Semester</th><th>SGPA</th></tr></thead>
+            <tbody><tr><th scope="row">Semester 1</th><td>8.81</td></tr><tr><th scope="row">Semester 2</th><td>9.00</td></tr><tr><th scope="row">Semester 3</th><td>8.87</td></tr><tr><th scope="row">Semester 4</th><td>9.57</td></tr><tr><th scope="row">Semester 5</th><td>9.32</td></tr><tr><th scope="row">Semester 6</th><td>9.71</td></tr><tr><th scope="row">Semester 7</th><td>9.83</td></tr></tbody>
+          </table>
+        </details>
+      </figure>
+    </section>
 
-            <!-- IIT GOA -->
-            <div class="card institute-card research-iitgoa">
-                <div class="institute-logo"><img src="iitgoa.png" alt="IIT Goa logo"></div>
-                <div class="institute-content">
-                    <h3>Indian Institute of Technology (IIT), Goa</h3>
-                    <div class="research-project">
-                        <h4>Unsupervised Feature Selection for scRNA-seq Data</h4>
-                        <p class="card-subtitle">Under Dr. Clint P. George &middot; May 2026 &ndash; Jul 2026</p>
-                        <p class="card-details">Proposed two novel unsupervised feature selection methods &mdash; PLit (Poisson Length Information Test) and ReThiN (Reproducibility via Thinning) &mdash; for single-cell RNA-seq data, grounded in information-theoretic and stability-driven principles and benchmarked against state-of-the-art methods across seven public scRNA-seq datasets.</p>
-                        <div class="tags"><span class="tag">Bayesian Inference</span><span class="tag">Poisson Factor Analysis</span><span class="tag">Information Theory</span><span class="tag">Feature Selection</span></div>
-                        <div class="card-actions">
-                            <a href="https://github.com/msgwebsite/portfolio/releases/download/internship-certificates/iitgoasummer2026.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-certificate"></i> Certificate</a>
-                            <a href="https://github.com/msgwebsite/portfolio/releases/download/projects/PLit_ReThiN.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-file-lines"></i> Report</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="page wrap inner" id="experience" aria-label="Experience">
+      <h1>Experience</h1>
+      <div class="timeline">
+        <details data-search="Placement and Career Promotion Cell" id="pcpc" open>
+          <summary>
+            <img src="mg-logos-pcpc.webp" alt="">
+            <span><strong>Placement and Career Promotion Cell</strong><span>Student Coordinator · 2024–2026</span><span>IISER Thiruvananthapuram</span></span><svg class="ico down" aria-hidden="true"><use href="#i-down"></use></svg>
+          </summary>
+          <div>
+            <p>As Student Coordinator, I reached out to and brought many startups and established companies to campus for placement opportunities, bridging the gap between industry and academia. I also conducted sessions for juniors — including CV building, interview preparation, and career guidance — to help them navigate placements and secure internships.</p>
+            <p>Furthermore, I restructured the Placement Cell's organizational hierarchy and expanded its scale by approximately fivefold. Established connections with organizations including TCS, Deloitte, Macleods Pharmaceuticals, SciAstra, Tallento.ai, Skillairo, and others. On average, at least three internship or PhD opportunities were facilitated each month. Contributed to the planning and execution of placement drives and pre-placement talks. Initiated collaborations and discussions with Placement Cells at other IISERs and NISER to strengthen placement opportunities, particularly within research-oriented institutions.</p>
+          </div>
+        </details>
+        <details data-search="KerNeL" id="kernel">
+          <summary>
+            <img src="mg-logos-kernel.webp" alt="">
+            <span><strong>KerNeL</strong><span>Core Coordinator &amp; Head of Events · 2026–Present</span><span>IISER Thiruvananthapuram</span></span><svg class="ico down" aria-hidden="true"><use href="#i-down"></use></svg>
+          </summary>
+          <div>
+            <p>Was selected as the primary coordinator and Head for KerNeL, the official Data Science departmental club at IISER Thiruvananthapuram, which emphasizes research-oriented aspects of Data Science alongside its applications. Currently serving as Core Coordinator and Head of Events Team, with responsibilities spanning the planning and execution of academic events and hands-on sessions, as well as coordination of merchandise and financial activities.</p>
+            <p>Learn more about KerNeL at <a href="https://dsciisertvm.netlify.app/" target="_blank" rel="noopener noreferrer">dsciisertvm.netlify.app</a></p>
+          </div>
+        </details>
+        <details data-search="Music Club" id="music">
+          <summary>
+            <img src="mg-logos-music.webp" alt="">
+            <span><strong>Music Club</strong><span>Spokesperson · 2025–2026</span><span>IISER Thiruvananthapuram</span></span><svg class="ico down" aria-hidden="true"><use href="#i-down"></use></svg>
+          </summary>
+          <div>
+            <p>Served as spokesperson and a member of the club's decision-making committee. Organized jamming sessions, coordinated performances like ISHYA, and managed logistics for major cultural events including IICM 2025, while actively performing Tabla at campus events.</p>
+          </div>
+        </details>
+        <details data-search="Club of Mathematics (CMIT)" id="cmit">
+          <summary>
+            <img src="mg-logos-cmit.webp" alt="">
+            <span><strong>Club of Mathematics (CMIT)</strong><span>Finance Head · 2023–2024</span><span>IISER Thiruvananthapuram</span></span><svg class="ico down" aria-hidden="true"><use href="#i-down"></use></svg>
+          </summary>
+          <div>
+            <p>Managed merchandise financing and provided key administrative support during the Frontier Symposium in Mathematics, 2023, ensuring smooth financial operations and successful event execution.</p>
+          </div>
+        </details>
+      </div>
+    </section>
 
-            <!-- IISER PUNE -->
-            <div class="card institute-card research-iiserpune">
-                <div class="institute-logo"><img src="iiserpune.png" alt="IISER Pune logo"></div>
-                <div class="institute-content">
-                    <h3>Indian Institute of Science Education and Research, Pune</h3>
-                    <div class="research-project">
-                        <h4>Hierarchical Bayesian Poisson Mixture Models</h4>
-                        <p class="card-subtitle">Under Dr. Leelavati Narlikar &middot; May 2025 &ndash; Jul 2025</p>
-                        <p class="card-details">Engineered a novel Bayesian clustering framework using Poisson Mixture Models for single-cell (scRNA-seq / scATAC-seq) data. Benchmarked clustering accuracy and computational efficiency, demonstrating competitive or superior performance against standard machine-learning pipelines and industry-standard tools like Seurat.</p>
-                        <div class="tags"><span class="tag">Hierarchical Bayesian</span><span class="tag">Poisson Mixture Models</span><span class="tag">Clustering</span><span class="tag">Single-cell</span></div>
-                        <div class="card-actions">
-                            <a href="https://github.com/msgwebsite/portfolio/releases/download/internship-certificates/iiserpunesummer2025.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-certificate"></i> Certificate</a>
-                            <a href="https://github.com/msgwebsite/portfolio/releases/download/projects/PMM.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-file-lines"></i> Report</a>
-                            <a href="https://github.com/MaitreyaGanu/Poisson-Mixture-Models" target="_blank" rel="noopener noreferrer" class="btn"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                    <div class="research-project">
-                        <h4>Cryptography Internship</h4>
-                        <p class="card-subtitle">Under Prof. Soumen Maity (HoD, Mathematics) &middot; May 2024 &ndash; Jul 2024</p>
-                        <p class="card-details">Conducted an in-depth study of the algebraic foundations governing modern cryptosystems, covering symmetric algorithms (e.g., DES) and public-key infrastructure. Completed a comprehensive structured reading project analyzing various security models, theoretical vulnerabilities, and protocol robustness.</p>
-                        <div class="tags"><span class="tag">Public-Key Cryptography</span><span class="tag">Symmetric-Key</span><span class="tag">DES</span><span class="tag">Algebraic Foundations</span></div>
-                        <div class="card-actions"><a href="https://github.com/msgwebsite/portfolio/releases/download/internship-certificates/iiserpunesummer2024.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-certificate"></i> Certificate</a></div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <section class="page wrap inner" id="achievements" aria-label="Achievements">
+      <h1>Achievements</h1>
+      <div class="honors">
+        <article id="inspire" data-search="INSPIRE–SHE Scholarship">
+          <strong>Top 1%</strong><h2>INSPIRE–SHE Scholarship</h2>
+          <p>The Department of Science &amp; Technology, Government of India, recognized my national ranking among eligible students.</p>
+        </article>
+        <article id="merit" data-search="SP College Merit Scholarship">
+          <strong>2nd</strong><h2>SP College Merit Scholarship</h2>
+          <p>SP College awarded me a merit scholarship for my rank in the science stream in the Class XII board exams.</p>
+        </article>
+        <article id="nptel" data-search="NPTEL German I">
+          <strong>Top 5%</strong><h2>NPTEL German I</h2>
+          <p>My course ranking made me eligible for the NPTEL Post-Baccalaureate Fellowship.</p>
+        </article>
+        <article id="art" data-search="Rangotsav Golden Art Merit Award">
+          <h2>Rangotsav Golden Art Merit Award</h2>
+          <p>I received national recognition for my artwork.</p>
+        </article>
+        <article id="english" data-search="English Marathon Awards">
+          <h2>English Marathon Awards</h2>
+          <p>I earned multiple state and district awards for English proficiency.</p>
+        </article>
+      </div>
+    </section>
 
-        <!-- ================= TECHNICAL WRITE-UPS ================= -->
-        <section id="technical-writeups">
-            <h2><u>Technical Write-ups</u></h2>
-            <p>A collection of technical write-ups on topics that I have explored in depth and enjoyed understanding from first principles. These notes are written with an emphasis on clarity, intuition, and mathematical reasoning. I have tried to explain each topic in a way that bridges formal concepts with an accessible understanding.</p>
-            <div class="grid-2">
-                <div class="card">
-                    <h3>An Interesting Property of 6</h3>
-                    <p class="card-subtitle">Mathematics &middot; Number Theory</p>
-                    <p class="card-details">A mathematical investigation carried out with my friend, Hrishikesh Patwardhan, into a remarkable property of the number 6. We prove that 6 is the unique number for which the sum of its proper factors is equal to their product.</p>
-                    <div class="tags"><span class="tag">Number Theory</span><span class="tag">Proof</span><span class="tag">Mathematics</span></div>
-                    <div class="card-actions"><a href="https://github.com/msgwebsite/portfolio/releases/download/Write-ups/6s-property.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-download"></i> Download</a></div>
-                </div>
-                <div class="card">
-                    <h3>Operating Systems</h3>
-                    <p class="card-subtitle">Computer Science &middot; Systems</p>
-                    <p class="card-details">A first-principles exploration of operating system fundamentals, focusing on the internal mechanisms that enable processes, memory, files, and other system-level components to work together.</p>
-                    <div class="tags"><span class="tag">Operating Systems</span><span class="tag">Systems</span><span class="tag">Computer Science</span></div>
-                    <div class="card-actions"><a href="https://github.com/msgwebsite/portfolio/releases/download/Write-ups/OS.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-download"></i> Download</a></div>
-                </div>
-                <div class="card">
-                    <h3>Computer Architecture and Datapath</h3>
-                    <p class="card-subtitle">Computer Science &middot; Computer Architecture</p>
-                    <p class="card-details">A structured introduction to computer architecture and datapath concepts, explaining how hardware components interact to execute instructions and how high-level operations are translated into low-level computation.</p>
-                    <div class="tags"><span class="tag">Computer Architecture</span><span class="tag">Datapath</span><span class="tag">Computer Systems</span></div>
-                    <div class="card-actions"><a href="https://github.com/msgwebsite/portfolio/releases/download/Write-ups/datapath.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-download"></i> Download</a></div>
-                </div>
-                <div class="card">
-                    <h3>P vs NP</h3>
-                    <p class="card-subtitle">Algorithms &middot; Theory of Computation</p>
-                    <p class="card-details">A detailed introduction to the P vs NP problem, explained from first principles and emphasizing its connections with algorithms, computation, complexity theory, and the broader mathematical implications of the question of whether P = NP.</p>
-                    <div class="tags"><span class="tag">Algorithms</span><span class="tag">Complexity Theory</span><span class="tag">P vs NP</span></div>
-                    <div class="card-actions"><a href="https://github.com/msgwebsite/portfolio/releases/download/Write-ups/pvsnp.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-download"></i> Download</a></div>
-                </div>
-            </div>
-        </section>
+    <section class="page wrap inner" id="poster-presentations" aria-label="Poster presentations">
+      <h1>Poster presentations</h1>
+      <article id="rescon" data-search="ResCon ’26 at IIT Bombay" data-keywords="conference 2026 rescon26 poster presentations">
+        <div class="gallery">
+          <button class="zoom" data-group="posters" data-original="presentation.png" aria-label="Enlarge presentation photo">
+            <img src="mg-images-presentation.webp" alt="Maitreya Ganu with his PLit and ReThiN poster at ResCon ’26, IIT Bombay" loading="lazy"><svg class="ico expand" aria-hidden="true"><use href="#i-expand"></use></svg>
+          </button>
+          <button class="zoom" data-group="posters" data-original="stuff.png" aria-label="Enlarge conference materials">
+            <img src="mg-images-stuff.webp" alt="Maitreya’s participant badge, notebook and certificate from ResCon ’26" loading="lazy"><svg class="ico expand" aria-hidden="true"><use href="#i-expand"></use></svg>
+          </button>
+        </div>
+        <div class="poster-text">
+          <h2>ResCon ’26 at <a href="https://www.iitb.ac.in/" target="_blank" rel="noopener noreferrer">IIT Bombay</a></h2>
+          <p>Out of approximately 750 participants all over India, only 75 were selected (top 10%) and invited to IIT Bombay for the poster presentation. I am grateful to have been among the selected presenters.</p>
+          <p>My poster focused on PLit and ReThiN, two methods I developed to identify informative genes in single-cell RNA sequencing data without using predefined cell labels.</p>
+          <a class="text-link" href="#genes">Explore the research <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </article>
+    </section>
 
-        <!-- ================= CONTACT ================= -->
-        <section id="contact">
-            <h2>Let's Connect!</h2>
-            <p>Whether you'd like to discuss research, data science, collaborations, or just say hello, feel free to reach out.</p>
-            <div class="grid-2">
-                <div class="card">
-                    <h3><i class="fas fa-envelope"></i> Email</h3>
-                    <p class="card-details"><a href="mailto:maitreyaganu@gmail.com">maitreyaganu@gmail.com</a></p>
-                    <p class="card-details"><a href="mailto:mganu2005@gmail.com">mganu2005@gmail.com</a></p>
-                    <div class="card-actions"><a href="mailto:maitreyaganu@gmail.com" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send an Email</a></div>
-                </div>
-                <div class="card">
-                    <h3><i class="fas fa-link"></i> Find Me Online</h3>
-                    <p class="card-details"><strong><i class="fab fa-linkedin"></i> LinkedIn:</strong> <a href="https://www.linkedin.com/in/maitreya-ganu-673995286" target="_blank" rel="noopener noreferrer">Maitreya Ganu</a></p>
-                    <p class="card-details"><strong><i class="fab fa-github"></i> GitHub:</strong> <a href="https://github.com/MaitreyaGanu" target="_blank" rel="noopener noreferrer">MaitreyaGanu</a></p>
-                </div>
-                <div class="card">
-                    <h3><i class="fas fa-file-lines"></i> Curriculum Vitae</h3>
-                    <p class="card-details">Interested in my academic background, research experience, projects, skills, and positions of responsibility? My latest CV is available here.</p>
-                    <div class="card-actions"><a href="https://github.com/msgwebsite/portfolio/releases/download/documents-v1/maitreyaCV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fas fa-download"></i> Download CV</a></div>
-                </div>
-                <div class="card">
-                    <h3><i class="fas fa-globe"></i> Portfolio</h3>
-                    <p class="card-details">Explore my research, projects, technical write-ups, education, and other work through my portfolio.</p>
-                    <div class="card-actions"><a href="https://mganu.pages.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fas fa-arrow-up-right-from-square"></i> Visit Portfolio</a></div>
-                </div>
-            </div>
-            <p class="contact-cta"><em>Always happy to connect, collaborate, and learn something new.</em></p>
-        </section>
-    </main>
+    <section class="page wrap inner" id="contact" aria-label="Contact">
+      <div class="contact-grid" data-search="Contact and CV" data-keywords="email social links linkedin github MaitreyaGanu resume">
+        <div>
+          <h1>Get in touch</h1>
+          <p>I’m happy to discuss research, potential collaborations, or questions about my work. Email is the best way to reach me.</p>
+          <a class="primary" href="mailto:maitreyaganu@gmail.com">Send an email <svg class="ico mail" aria-hidden="true"><use href="#i-mail"></use></svg></a>
+        </div>
+        <div class="contacts">
+          <div><a href="mailto:maitreyaganu@gmail.com"><svg class="ico mail" aria-hidden="true"><use href="#i-mail"></use></svg>maitreyaganu@gmail.com</a><button class="icon copy" aria-label="Copy primary email address" title="Copy primary email"><svg class="ico copy" aria-hidden="true"><use href="#i-copy"></use></svg></button></div>
+          <div><a href="mailto:mganu2005@gmail.com"><svg class="ico mail" aria-hidden="true"><use href="#i-mail"></use></svg>mganu2005@gmail.com</a><button class="icon copy" aria-label="Copy secondary email address" title="Copy secondary email"><svg class="ico copy" aria-hidden="true"><use href="#i-copy"></use></svg></button></div>
+          <div><a href="https://www.linkedin.com/in/maitreya-ganu-673995286" target="_blank" rel="noopener noreferrer"><svg class="ico linkedin" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a></div>
+          <div><a href="https://github.com/MaitreyaGanu" target="_blank" rel="noopener noreferrer"><svg class="ico github" aria-hidden="true"><use href="#i-github"></use></svg>GitHub <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a></div>
+          <div><a href="https://github.com/msgwebsite/portfolio/releases/download/documents-v1/maitreyaCV.pdf" target="_blank" rel="noopener noreferrer"><svg class="ico document" aria-hidden="true"><use href="#i-document"></use></svg>Curriculum vitae (PDF) <svg class="ico up-right" aria-hidden="true"><use href="#i-up-right"></use></svg></a></div>
+        </div>
+      </div>
+      <p class="toast" role="status"></p>
+    </section>
+  </main>
 
-    <footer><p>&copy; <span id="year"></span> Maitreya Sameer Ganu. All rights reserved.</p></footer>
+  <footer>
+    <div class="wrap footer">
+      <span>© <span id="year"></span> Maitreya Sameer Ganu</span>
+      <nav aria-label="Footer"><a href="#home">Home</a><a href="#research">Research</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#achievements">Achievements</a><a href="#poster-presentations">Poster presentations</a><a href="#contact">Contact</a></nav>
+      <a href="mg-credits.html">Credits</a>
+    </div>
+  </footer>
 
-    <script>
-        'use strict';
-
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        const hamburger = document.getElementById('hamburger');
-        const mobileNav = document.getElementById('mobile-nav');
-        const allNavLinks = document.querySelectorAll('[data-section]');
-        const mobileLinks = document.querySelectorAll('#mobile-nav a[data-section]');
-        const sections = [...document.querySelectorAll('main > section')];
-
-        function closeMobileNav() {
-            hamburger.classList.remove('active');
-            hamburger.setAttribute('aria-expanded', 'false');
-            mobileNav.classList.remove('active');
-        }
-
-        function showSection(sectionId, options = {}) {
-            const target = document.getElementById(sectionId);
-            if (!target || !sections.includes(target)) return;
-
-            sections.forEach(section => section.classList.toggle('active', section === target));
-            mobileLinks.forEach(link => {
-                const active = link.dataset.section === sectionId;
-                link.classList.toggle('active', active);
-                if (active) link.setAttribute('aria-current', 'page');
-                else link.removeAttribute('aria-current');
-            });
-            closeMobileNav();
-
-            if (options.updateHash !== false) {
-                history.replaceState(null, '', '#' + encodeURIComponent(sectionId));
-            }
-            if (options.scroll !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        hamburger.addEventListener('click', () => {
-            closeSearch();
-            const open = !mobileNav.classList.contains('active');
-            mobileNav.classList.toggle('active', open);
-            hamburger.classList.toggle('active', open);
-            hamburger.setAttribute('aria-expanded', String(open));
-        });
-
-        allNavLinks.forEach(link => link.addEventListener('click', event => {
-            event.preventDefault();
-            showSection(link.dataset.section);
-        }));
-
-        window.addEventListener('hashchange', () => {
-            const sectionId = decodeURIComponent(location.hash.slice(1)) || 'home';
-            showSection(sectionId, { updateHash: false });
-        });
-
-        const initialSection = decodeURIComponent(location.hash.slice(1)) || 'home';
-        showSection(initialSection, { updateHash: false, scroll: false });
-
-        /* ================= WEBSITE SEARCH ================= */
-        const searchButton = document.getElementById('search-button');
-        const searchBox = document.getElementById('search-box');
-        const searchInput = document.getElementById('search-input');
-        const searchResults = document.getElementById('search-results');
-        let currentMatches = [];
-
-        function closeSearch() {
-            searchBox.classList.remove('active');
-            searchButton.setAttribute('aria-expanded', 'false');
-            searchInput.value = '';
-            searchResults.replaceChildren();
-            currentMatches = [];
-        }
-
-        searchButton.addEventListener('click', event => {
-            event.stopPropagation();
-            const open = !searchBox.classList.contains('active');
-            if (open) {
-                closeMobileNav();
-                searchBox.classList.add('active');
-                searchButton.setAttribute('aria-expanded', 'true');
-                searchInput.focus();
-            } else closeSearch();
-        });
-
-        function getSearchTitle(target, section) {
-            if (target === section) return section.querySelector('h2')?.textContent.trim() || section.id;
-            return target.querySelector('h4, h3, h2')?.textContent.trim()
-                || target.closest('section')?.querySelector('h2')?.textContent.trim()
-                || section.id;
-        }
-
-        function collectMatches(query) {
-            const results = [];
-            sections.forEach(section => {
-                const nodes = section.querySelectorAll('h2, h3, h4, h5, p, td, th, span, strong, a');
-                const seen = new Set();
-                nodes.forEach(node => {
-                    if (!node.textContent.toLowerCase().includes(query)) return;
-                    const target = node.closest('.research-project, .achievement-card, .education-card, .experience-card, .institute-card, .card') || node;
-                    if (seen.has(target)) return;
-                    seen.add(target);
-                    results.push({ section, target, title: getSearchTitle(target, section) });
-                });
-            });
-            return results;
-        }
-
-        searchInput.addEventListener('input', () => {
-            const query = searchInput.value.trim().toLowerCase();
-            searchResults.replaceChildren();
-            currentMatches = query ? collectMatches(query) : [];
-            if (!query) return;
-            if (currentMatches.length === 0) {
-                const empty = document.createElement('div');
-                empty.className = 'search-no-results';
-                empty.textContent = 'No results found.';
-                searchResults.appendChild(empty);
-                return;
-            }
-            currentMatches.forEach((match, index) => {
-                const button = document.createElement('button');
-                button.className = 'search-result';
-                button.type = 'button';
-                button.textContent = match.title;
-                button.addEventListener('click', () => goToSearchResult(index));
-                searchResults.appendChild(button);
-            });
-        });
-
-        function goToSearchResult(index) {
-            const match = currentMatches[index];
-            if (!match) return;
-            showSection(match.section.id, { scroll: false });
-            closeSearch();
-            requestAnimationFrame(() => {
-                match.target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                match.target.style.boxShadow = '0 0 0 3px rgba(87, 185, 255, .45)';
-                setTimeout(() => { match.target.style.boxShadow = ''; }, 1800);
-            });
-        }
-
-        searchInput.addEventListener('keydown', event => {
-            if (event.key === 'Enter' && currentMatches.length) {
-                event.preventDefault();
-                goToSearchResult(0);
-            }
-        });
-
-        document.addEventListener('click', event => {
-            if (!searchBox.contains(event.target) && !searchButton.contains(event.target)) closeSearch();
-            if (!mobileNav.contains(event.target) && !hamburger.contains(event.target)) closeMobileNav();
-        });
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') {
-                closeSearch();
-                closeMobileNav();
-            }
-        });
-    </script>
+  <dialog class="search-panel" id="search-panel" aria-label="Search website">
+    <div class="search-line"><svg class="ico search" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" id="query" placeholder="Search this site" aria-label="Search this site" autocomplete="off" autofocus><button class="icon dismiss" aria-label="Close search"><svg class="ico close" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <div id="result-count" role="status"></div>
+    <div id="results"></div>
+  </dialog>
+  <dialog id="study" aria-labelledby="study-title">
+    <button class="icon dismiss" aria-label="Close project"><svg class="ico close" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    <div id="study-body"></div>
+  </dialog>
+  <dialog class="viewer" id="viewer" aria-label="Image viewer">
+    <button class="icon dismiss" aria-label="Close image"><svg class="ico close" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    <img id="enlarged" alt="">
+    <div><button class="icon prev" aria-label="Previous image"><svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></button><p></p><button class="icon next" aria-label="Next image"><svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
+  </dialog>
 </body>
 </html>
