@@ -413,3 +413,8 @@ dialog>.dismiss:hover {background: var(--soft)}
   .actions .social {width: 42px; height: 42px}
   .bio h1 {font-size: 8.5vw}
 }
+/* Hide desktop navigation and vertical divider */
+.tabs,
+.tools::before {
+    display: none;
+}
