@@ -13,7 +13,7 @@
     const root = document.documentElement;
     let savedMode;
     try { savedMode = localStorage.getItem('mg-theme'); } catch {}
-    root.dataset.theme = savedMode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    root.dataset.theme = savedMode || 'light';
     root.classList.add('js');
   </script>
   <link rel="stylesheet" href="styles.css">
